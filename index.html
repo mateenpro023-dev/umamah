@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Just One Question 💛</title>
+  <style>
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+    }
+
+    .box {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      position: relative;
+      width: 350px;
+      min-height: 200px;
+    }
+
+    h1 {
+      color: #ff6f61;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 15px;
+    }
+
+    #yes {
+      background: #4CAF50;
+      color: white;
+    }
+
+    #no {
+      background: #f44336;
+      color: white;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1 id="question">1. Do you love me? 💖</h1>
+
+    <button id="yes" onclick="yesClick()">Yes</button>
+    <button id="no" onmouseover="moveNo()">No</button>
+  </div>
+
+  <script>
+    const questions = [
+      "1. Do you love me? 💖",
+      "2. Am I handsome? 😌",
+      "3. Will you marry me in the future? 💍",
+      "4. Did you enjoy this link? 😄"
+    ];
+
+    let current = 0;
+
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+      const box = document.querySelector(".box");
+
+      const maxX = box.clientWidth - noBtn.clientWidth;
+      const maxY = box.clientHeight - noBtn.clientHeight;
+
+      noBtn.style.left = Math.random() * maxX + "px";
+      noBtn.style.top = Math.random() * maxY + "px";
+    }
+
+    function yesClick() {
+      current++;
+
+      if (current < questions.length) {
+        document.getElementById("question").innerText = questions[current];
+      } else {
+        document.querySelector(".box").innerHTML = `
+          <h1>💛 Thank you Umamah 💛</h1>
+          <p>You just made me smile a lot 😄</p>
+        `;
+      }
+    }
+  </script>
+
+</body>
+</html>
